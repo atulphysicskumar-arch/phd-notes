@@ -1,0 +1,46 @@
+\section{Landau levels}
+\noindent{\small Source: Tong, Sec.~1.4.}
+
+\subsection{Canonical momentum and Hamiltonian}
+\starEq[eq:QHE-261217-field]{\mathbf{B} = \nabla\times\mathbf{A} = B\,\hat{\mathbf{z}}}
+
+\starEq[eq:QHE-261217-lagrangian]{L = \frac{1}{2}m\dot{\mathbf{x}}^2 - e\,\dot{\mathbf{x}}\cdot\mathbf{A} \note{charge $-e$}}
+\impliesEq[eq:QHE-261217-momentum]{\mathbf{p} = \pdv{L}{\dot{\mathbf{x}}} = m\dot{\mathbf{x}} - e\mathbf{A}}
+\impliesEq[eq:QHE-261217-velocity]{\dot{\mathbf{x}} = \frac{\mathbf{p} + e\mathbf{A}}{m}}
+
+\starEq{H = \dot{\mathbf{x}}\cdot\mathbf{p} - L \note{Legendre transform}}
+\impliesEq[eq:QHE-261217-hamiltonian]{H &= \dot{\mathbf{x}}\cdot\p{m\dot{\mathbf{x}} - e\mathbf{A}} - \frac{1}{2}m\dot{\mathbf{x}}^2 + e\,\dot{\mathbf{x}}\cdot\mathbf{A} \\
+  &= \frac{1}{2}m\dot{\mathbf{x}}^2 \\
+  &= \frac{1}{2m}\p{\mathbf{p} + e\mathbf{A}}^2 \note{by \eqref{eq:QHE-261217-velocity}}}
+
+\subsection{Gauge transformation of the Lagrangian, momentum and velocity}
+\starEq[eq:QHE-261217-gauge]{\mathbf{A} \to \mathbf{A} + \nabla\alpha \note{static $\alpha(\mathbf{x})$}}
+\impliesEq{L' = L - e\dot{\alpha} \note{total time derivative}}
+\impliesEq{p_i' = p_i - e\,\partial_i\alpha \note{by \eqref{eq:QHE-261217-momentum}}}
+\impliesEq[eq:QHE-261217-velocity-invariant]{m\dot{\mathbf{x}}' = m\dot{\mathbf{x}} \note{Euler--Lagrange equations unchanged}}
+
+\section{Landau levels of a massless Dirac electron}
+\noindent{\small Conventions: Tong.}
+
+\subsection{Dirac Hamiltonian in ladder operators}
+\starEq[eq:QHE-261217-pi]{\bm{\pi} = \mathbf{p} + e\mathbf{A}}
+
+\starEq[eq:QHE-261217-dirac]{H = v\p{\sigma_x\pi_x + \sigma_y\pi_y} \note{one valley, spinless}}
+
+\starEq[eq:QHE-261217-a]{a = \frac{1}{\sqrt{2e\hbar B}}\p{\pi_x - i\pi_y}}
+
+\starEq[eq:QHE-261217-adag]{a^\dagger = \frac{1}{\sqrt{2e\hbar B}}\p{\pi_x + i\pi_y}}
+
+\starEq{\sigma_x\pi_x + \sigma_y\pi_y = \begin{pmatrix} 0 & \pi_x - i\pi_y \\ \pi_x + i\pi_y & 0 \end{pmatrix}}
+
+\starEq{\pi_x - i\pi_y = \sqrt{2e\hbar B}\,a \note{by \eqref{eq:QHE-261217-a}}}
+
+\starEq{\pi_x + i\pi_y = \sqrt{2e\hbar B}\,a^\dagger \note{by \eqref{eq:QHE-261217-adag}}}
+\impliesEq[eq:QHE-261217-dirac-ladder]{H = v\sqrt{2e\hbar B}\begin{pmatrix} 0 & a \\ a^\dagger & 0 \end{pmatrix}}
+
+\subsection{Dirac Landau-level spectrum}
+\starEq{H^2 &= 2v^2 e\hbar B\begin{pmatrix} aa^\dagger & 0 \\ 0 & a^\dagger a \end{pmatrix} \\
+  &= 2v^2 e\hbar B\begin{pmatrix} a^\dagger a + 1 & 0 \\ 0 & a^\dagger a \end{pmatrix} \note{using $\comm{a}{a^\dagger} = 1$}}
+\impliesEq{E^2 = 2v^2 e\hbar B\p{N + 1} \note{top block}}
+\impliesEq{E^2 = 2v^2 e\hbar B\,N \note{bottom block, $a^\dagger a \to N$}}
+\impliesEq[eq:QHE-261217-dirac-spectrum]{E = \pm v\sqrt{2e\hbar B N} \note{both square roots, $N = 0, 1, 2, \dots$}}

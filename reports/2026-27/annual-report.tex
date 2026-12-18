@@ -1,0 +1,39 @@
+% ==============================================================
+%  Annual progress report 2026-27
+% --------------------------------------------------------------
+%  Your text first; then, in the appendix, the sessions whose
+%  derivations you want to show. Pick a selection rather than
+%  every session of the year.
+% ==============================================================
+\documentclass[11pt, fleqn]{article}
+\input{../../preamble}
+\numberwithin{equation}{section}
+
+\newcommand{\docdate}{DD/MM/YY}                                    % FILL IN
+\setheader{Annual progress report 2026--27}
+\hypersetup{pdftitle={Annual progress report 2026--27}}
+
+\begin{document}
+\makeheader{Annual progress report}[Year][2026--27]
+
+\section{Overview}
+% In your own words.
+
+\section{Work this year}
+% One subsection per topic. Point to derivations with \eqref.
+
+\section{Plans for next year}
+
+% Sources: keys from bibliography.bib (\cite in your text also works).
+\nocite{tong2016qhe}
+\bibliographystyle{unsrt}
+\bibliography{../../bibliography}
+
+\clearpage
+\appendix
+\appendixheadings
+
+% Selected sessions, grouped by topic:
+\input{../../topics/qhe/sessions/QHE-261217}
+
+\end{document}

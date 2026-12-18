@@ -1,0 +1,173 @@
+% ==============================================================
+%  preamble.tex: shared by every document in this folder
+% --------------------------------------------------------------
+%  Each document starts with
+%     \documentclass[11pt, fleqn]{article}
+%     \input{../../preamble}
+%  and then sets its own date, header and title block
+%  (see reports/2026-27/week-03.tex for an example).
+%  Change something here and every document follows.
+% ==============================================================
+
+% ---------- Fill these in once --------------------------------
+\newcommand{\studentname}{Atul Kumar}
+\newcommand{\studentid}{26D1063}
+
+% ---------- Page ----------------------------------------------
+\usepackage[T1]{fontenc}                % hyphenates accented words, copies cleanly from the PDF
+\usepackage{lmodern}
+\usepackage[a4paper, margin=2cm, headheight=14pt]{geometry}
+\usepackage{microtype}                  % better justification, fewer overfull lines
+\usepackage[raggedright]{titlesec}      % long headings wrap without stretched spaces
+\usepackage{parskip}                    % space between paragraphs, no indent: gives text
+                                        % after a derivation some room (delete for indented style)
+
+% ---------- Maths ---------------------------------------------
+\usepackage{amsmath, amssymb, mathtools, bm}
+\usepackage{derivative} % \odv{f}{x}  \pdv{f}{x}  \pdv{f}{x,y}  \odv[order=2]{f}{x}  \odif{x}
+\usepackage{braket}     % \bra{\psi}  \ket{\psi}  \braket{\phi|\psi}  \braket{\phi|A|\psi}
+\usepackage{siunitx}    % \qty{9.81}{\metre\per\second\squared}  \unit{\kelvin}  \num{6.02e23}
+
+% ---------- Figures, lists, colour ----------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}  % \begin{enumerate}[label=(\alph*)] for question parts
+
+% ---------- Optional: uncomment when you need them ------------
+% \usepackage{float}       % [H] figure placement
+% \usepackage{subcaption}  % subfigures
+% \usepackage{tikz}
+
+% ---------- Running header / footer ---------------------------
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\studentname\ (\studentid)}
+\fancyfoot[C]{\thepage\ of \pageref{LastPage}}
+\fancypagestyle{firstpage}{% page 1: no header (the title block already has it)
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage\ of \pageref{LastPage}}}
+% \setheader{...}: the left-hand header of a document, e.g. \setheader{Weekly report: Week 3}
+\newcommand{\setheader}[1]{\fancyhead[L]{#1}}
+
+% ---------- Shortcuts -----------------------------------------
+\newcommand{\del}{\partial}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+
+% Brackets:  \p{..}  grows to fit,  \p*{..}  stays normal size,
+%            \p[\big]{..}  picks a size by hand (with or without the *).
+%            Same for \q [ ], \avg < >, \abs | | and \norm || ||.
+% (mathtools versions: unlike bare \left( \right), no extra space after f or \sin)
+\DeclarePairedDelimiter{\pDelim}{(}{)}
+\DeclarePairedDelimiter{\qDelim}{[}{]}
+\DeclarePairedDelimiter{\avgDelim}{\langle}{\rangle}
+\DeclarePairedDelimiter{\absDelim}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\normDelim}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\braceDelim}{\{}{\}}
+\NewDocumentCommand{\p}{s o}{\IfValueTF{#2}{\pDelim[#2]}{\IfBooleanTF{#1}{\pDelim}{\pDelim*}}}
+\NewDocumentCommand{\q}{s o}{\IfValueTF{#2}{\qDelim[#2]}{\IfBooleanTF{#1}{\qDelim}{\qDelim*}}}
+\NewDocumentCommand{\avg}{s o}{\IfValueTF{#2}{\avgDelim[#2]}{\IfBooleanTF{#1}{\avgDelim}{\avgDelim*}}}  % was \ang, which siunitx owns
+\NewDocumentCommand{\abs}{s o}{\IfValueTF{#2}{\absDelim[#2]}{\IfBooleanTF{#1}{\absDelim}{\absDelim*}}}
+\NewDocumentCommand{\norm}{s o}{\IfValueTF{#2}{\normDelim[#2]}{\IfBooleanTF{#1}{\normDelim}{\normDelim*}}}
+\newcommand{\comm}[2]{\qDelim{#1, #2}}      % commutator      [A, B], normal size
+\newcommand{\acomm}[2]{\braceDelim{#1, #2}}  % anticommutator  {A, B}, normal size
+                                              % (use \q{A, B} when it should grow)
+
+% Old physics-package habits, rebuilt on the packages above:
+%   \dv{f}{x}  \dv[2]{f}{x}   ordinary derivatives (\odv)
+%   \dd{x}     \dd[3]{q}      differentials, as in \int \dd[3]{q}
+%   \ev{A}                    expectation value <A> (same as \avg)
+% \pdv is the derivative package's own: \pdv{f}{x}, \pdv{f}{x,y}, \pdv[order=2]{f}{x}.
+% \qty belongs to siunitx; for brackets that grow, use \p.
+\NewDocumentCommand{\dv}{o m m}{\IfValueTF{#1}{\odv[order={#1}]{#2}{#3}}{\odv{#2}{#3}}}
+\NewDocumentCommand{\dd}{o m}{\IfValueTF{#1}{\odif[order={#1}]{#2}}{\odif{#2}}}
+\newcommand{\ev}{\avg}
+
+% ---------- Derivation lines ----------------------------------
+%   \starEq{...}      * starts a new chain
+%   \impliesEq{...}   => continues it
+%   Both take multi-line maths (align with & and break with \\) and an
+%   optional label that numbers the line:  \impliesEq[eq:Z]{Z = ...},
+%   then cite it with \eqref{eq:Z}.  A short note can end the maths:
+%   \impliesEq[eq:Z]{Z = ... \note{Gaussian integrals}}; notes line up in
+%   a column of their own.  A multi-line step puts its number and note
+%   on its last row.
+\newcommand{\starIndent}{0.5cm}
+\newcommand{\implyIndent}{\dimexpr\starIndent+0.6em\relax}
+\newcommand{\eqSkip}{0.4em}        % gap above each => line
+\newcommand{\paraEqSkip}{0.3cm}    % gap above each * line (fresh start)
+\newcommand{\chainPenalty}{0}      % page breaks in the middle of a long chain:
+                                   % 0 = allowed, 10000 = never split a chain
+\newcommand{\noteTab}{0.55\linewidth}  % where notes start, from the left margin
+\newcommand{\noteFont}{\normalfont}    % e.g. \small\itshape
+\ifdefined\mathindent
+  \setlength{\mathindent}{\starIndent}  % fleqn displays line up with the stars
+\fi
+
+% Page breaks: a chain never breaks right after its * line or right before
+% its last => line (like TeX's club/widow control). A blank line ends a chain.
+\makeatletter
+\newif\if@afterstar
+\newsavebox\eq@box
+\newcommand{\eq@tag}[1]{\IfValueT{#1}{\hfill\refstepcounter{equation}\label{#1}(\theequation)}}
+
+% \note outside a derivation line (in align, say): a quad, then the text
+\newcommand{\note}[1]{\quad\text{#1}}
+
+% One derivation line: #1 indent, #2 symbol, #3 label, #4 maths (may end in \note{...})
+\newcommand{\eq@line}[4]{\eq@split{#1}{#2}{#3}#4\note{}\eq@end}
+\def\eq@split#1#2#3#4\note#5#6\eq@end{%
+  \sbox\eq@box{\strut\hspace*{#1}$\displaystyle\begin{aligned}[b]#2#4\end{aligned}$}%
+  \usebox\eq@box
+  \if\relax\detokenize{#5}\relax\else
+    \hspace*{\dimexpr\ifdim\dimexpr\noteTab-\wd\eq@box\relax<1.5em
+      1.5em\else\noteTab-\wd\eq@box\fi\relax}%
+    {\noteFont #5}%
+  \fi
+  \eq@tag{#3}\strut\par}
+
+\NewDocumentCommand{\starEq}{o m}{%
+  {\parskip=\paraEqSkip\par\noindent
+   \eq@line{\starIndent}{\ast\quad}{#1}{#2}}%
+  \global\@afterstartrue
+}
+
+\NewDocumentCommand{\impliesEq}{o m}{%   look ahead: is another => line coming?
+  \@ifnextchar\impliesEq{\implies@line{#1}{#2}{\chainPenalty}}{\implies@line{#1}{#2}{\@M}}%
+}
+\newcommand{\implies@line}[3]{%  #1 label, #2 maths, #3 page-break penalty above
+  {\parskip=\eqSkip\par
+   \if@afterstar\nobreak\else\addpenalty{#3}\fi
+   \noindent
+   \eq@line{\implyIndent}{\text{\small$\implies$}\;\;}{#1}{#2}}%
+  \global\@afterstarfalse
+}
+\makeatother
+
+% Horizontal rule between problems (safe to use straight after text)
+\newcommand{\sectionline}{\par\vspace{0.3cm}\noindent\rule{\linewidth}{0.4pt}\par\vspace{0.3cm}}
+
+% ---------- Title block ---------------------------------------
+%   \makeheader{Title}                   name, date, student number
+%   \makeheader{Title}[Week][3 (dates)]  ... plus one more field
+%   The date comes from \docdate, which each document sets.
+\NewDocumentCommand{\makeheader}{m o o}{%
+  \thispagestyle{firstpage}%
+  \begin{center}
+    {\huge\bfseries #1\par}
+  \end{center}
+  \vspace{0.4cm}\hrule\vspace{0.4cm}
+  {\large\noindent
+   \textbf{Name:} \studentname \hfill \textbf{Date:} \docdate\\
+   \textbf{Student Number:} \studentid \IfValueT{#2}{\hfill\textbf{#2:} #3}\par}
+  \vspace{0.4cm}\hrule\vspace{1cm}%
+}
+
+% Appendix headings "Appendix A: Title": put \appendixheadings right after \appendix
+\newcommand{\appendixheadings}{%
+  \titleformat{\section}{\normalfont\Large\bfseries\raggedright}{Appendix~\thesection:}{0.5em}{}}
+
+\usepackage[hidelinks]{hyperref}   % keep this last
+\hypersetup{pdfauthor={\studentname}}

@@ -1,0 +1,16 @@
+# Files LaTeX makes while building
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+
+# PDFs are rebuilt from the source; only submitted ones are kept
+*.pdf
+!reports/*/submitted/*.pdf
